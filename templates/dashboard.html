@@ -504,8 +504,8 @@ function render() {
       statusCell.innerHTML = `<span class="status-active">active</span> <span class="countdown">${fmt(remaining)}</span> <span class="until">(until ${untilClock})</span>`;
       actionsCell.innerHTML = `
         <div class="btn-group">
-          <button class="btn-primary" ${atMax ? 'disabled title="at 8h cap"' : ''} data-action="extend" data-name="${name}">Extend +1h</button>
-          <button class="btn-danger" data-action="deactivate" data-name="${name}">Deactivate</button>
+          <button class="btn-primary" ${atMax ? 'disabled title="at 8h cap"' : ''} data-action="extend" data-name="${escapeHtml(name)}">Extend +1h</button>
+          <button class="btn-danger" data-action="deactivate" data-name="${escapeHtml(name)}">Deactivate</button>
         </div>
       `;
     } else if (blockedForMe.has(name)) {
@@ -517,7 +517,7 @@ function render() {
     } else {
       statusCell.innerHTML = `<span class="status-inactive">inactive</span>`;
       const label = hasConfig ? 'Activate' : 'Generate config first';
-      actionsCell.innerHTML = `<div class="btn-group"><button class="btn-primary" ${hasConfig ? '' : 'disabled'} data-action="activate" data-name="${name}">${label}</button></div>`;
+      actionsCell.innerHTML = `<div class="btn-group"><button class="btn-primary" ${hasConfig ? '' : 'disabled'} data-action="activate" data-name="${escapeHtml(name)}">${label}</button></div>`;
     }
   });
 }

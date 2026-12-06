@@ -843,7 +843,9 @@ def create_app(config: dict) -> Flask:
             abort(404)
         expected_state = session.pop("oauth_state", None)
         next_url = session.pop("oauth_next", None)
-        if not expected_state or request.args.get("state") != expected_state:
+        got_state = request.args.get("state", "")
+        if not expected_state or not hmac.compare_digest(
+                got_state.encode(), expected_state.encode()):
             return _login_page("OAuth state mismatch — please try again."), 400
         code = request.args.get("code")
         if not code:
